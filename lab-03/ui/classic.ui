@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>480</width><height>370</height></rect></property>
+  <property name="windowTitle"><string>Classic Ciphers - Hà Xuân Chiến - 2380612351</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="lbl_title">
+    <property name="geometry"><rect><x>20</x><y>10</y><width>440</width><height>35</height></rect></property>
+    <property name="font"><font><pointsize>14</pointsize><bold>true</bold></font></property>
+    <property name="alignment"><set>Qt::AlignCenter</set></property>
+    <property name="text"><string>CLASSIC CIPHERS</string></property>
+   </widget>
+   <widget class="QLabel" name="lbl_cipher">
+    <property name="geometry"><rect><x>20</x><y>60</y><width>90</width><height>20</height></rect></property>
+    <property name="text"><string>Cipher:</string></property>
+   </widget>
+   <widget class="QComboBox" name="cmb_cipher">
+    <property name="geometry"><rect><x>115</x><y>57</y><width>345</width><height>26</height></rect></property>
+   </widget>
+   <widget class="QLabel" name="lbl_plain_text">
+    <property name="geometry"><rect><x>20</x><y>96</y><width>90</width><height>20</height></rect></property>
+    <property name="text"><string>Plain Text:</string></property>
+   </widget>
+   <widget class="QPlainTextEdit" name="txt_plain_text">
+    <property name="geometry"><rect><x>115</x><y>96</y><width>345</width><height>80</height></rect></property>
+   </widget>
+   <widget class="QLabel" name="lbl_key">
+    <property name="geometry"><rect><x>20</x><y>188</y><width>90</width><height>20</height></rect></property>
+    <property name="text"><string>Key:</string></property>
+   </widget>
+   <widget class="QLineEdit" name="txt_key">
+    <property name="geometry"><rect><x>115</x><y>186</y><width>345</width><height>26</height></rect></property>
+   </widget>
+   <widget class="QLabel" name="lbl_cipher_text">
+    <property name="geometry"><rect><x>20</x><y>222</y><width>90</width><height>20</height></rect></property>
+    <property name="text"><string>CipherText:</string></property>
+   </widget>
+   <widget class="QPlainTextEdit" name="txt_cipher_text">
+    <property name="geometry"><rect><x>115</x><y>222</y><width>345</width><height>80</height></rect></property>
+   </widget>
+   <widget class="QPushButton" name="btn_encrypt">
+    <property name="geometry"><rect><x>135</x><y>316</y><width>100</width><height>30</height></rect></property>
+    <property name="text"><string>Encrypt</string></property>
+   </widget>
+   <widget class="QPushButton" name="btn_decrypt">
+    <property name="geometry"><rect><x>340</x><y>316</y><width>100</width><height>30</height></rect></property>
+    <property name="text"><string>Decrypt</string></property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

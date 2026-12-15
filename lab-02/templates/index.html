@@ -12,6 +12,9 @@
         <p style="text-align: center;">Hà Xuân Chiến - 2380612351</p>
         <ul style="margin-top: 30px;">
             <li><a href="/caesar">Caesar Cipher</a></li>
+            {% for path, cipher in ciphers.items() %}
+            <li><a href="/{{ path }}">{{ cipher[0] }}</a></li>
+            {% endfor %}
         </ul>
     </div>
 </body>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }} - Hà Xuân Chiến - 2380612351</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body>
+    <div class="container">
+        <h4 style="text-align: center; font-weight: bold; margin: 20px;">{{ title|upper }}</h4>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="text">Plain text / Cipher text:</label>
+                <input type="text" class="form-control" id="text" name="text" value="{{ request.form.text }}" required autofocus/>
+            </div>
+            <div class="mb-3">
+                <label for="key">Key:</label>
+                <input type="{{ key_type }}" {% if key_type == "number" %}min="2"{% endif %} class="form-control" id="key" name="key" value="{{ request.form.key }}" required/>
+            </div>
+            <button type="submit" name="action" value="encrypt" class="btn btn-primary">Encrypt</button>
+            <button type="submit" name="action" value="decrypt" class="btn btn-success">Decrypt</button>
+        </form>
+        {% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+        {% if result is not none %}<div class="alert alert-info mt-3" style="white-space: pre-wrap;">{{ request.form.action }}ed text: {{ result }}</div>{% endif %}
+        <p class="mt-3"><a href="/">Về menu</a></p>
+    </div>
+</body>
+</html>

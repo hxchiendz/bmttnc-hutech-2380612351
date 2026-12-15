@@ -3,6 +3,7 @@
 from flask import Flask, jsonify, request
 
 from cipher.caesar import CaesarCipher
+from cipher.playfair import PlayFairCipher
 from cipher.railfence import RailFenceCipher
 from cipher.vigenere import VigenereCipher
 
@@ -60,6 +61,29 @@ def railfence_decrypt():
     data = request.json
     key = int(data["key"])
     return jsonify({"decrypted_text": railfence_cipher.rail_fence_decrypt(data["cipher_text"], key)})
+
+
+# ---------- PLAYFAIR ----------
+playfair_cipher = PlayFairCipher()
+
+
+@app.post("/api/playfair/creatematrix")
+def playfair_creatematrix():
+    return jsonify({"playfair_matrix": playfair_cipher.create_playfair_matrix(request.json["key"])})
+
+
+@app.post("/api/playfair/encrypt")
+def playfair_encrypt():
+    data = request.json
+    matrix = playfair_cipher.create_playfair_matrix(data["key"])
+    return jsonify({"encrypted_text": playfair_cipher.playfair_encrypt(data["plain_text"], matrix)})
+
+
+@app.post("/api/playfair/decrypt")
+def playfair_decrypt():
+    data = request.json
+    matrix = playfair_cipher.create_playfair_matrix(data["key"])
+    return jsonify({"decrypted_text": playfair_cipher.playfair_decrypt(data["cipher_text"], matrix)})
 
 
 # ---------- Khóa sai -> JSON 400 thay vì lỗi 500 ----------

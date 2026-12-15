@@ -3,6 +3,7 @@
 from flask import Flask, jsonify, request
 
 from cipher.caesar import CaesarCipher
+from cipher.railfence import RailFenceCipher
 from cipher.vigenere import VigenereCipher
 
 app = Flask(__name__)
@@ -41,6 +42,24 @@ def vigenere_decrypt():
     data = request.json
     key = data["key"]
     return jsonify({"decrypted_text": vigenere_cipher.vigenere_decrypt(data["cipher_text"], key)})
+
+
+# ---------- RAILFENCE ----------
+railfence_cipher = RailFenceCipher()
+
+
+@app.post("/api/railfence/encrypt")
+def railfence_encrypt():
+    data = request.json
+    key = int(data["key"])
+    return jsonify({"encrypted_text": railfence_cipher.rail_fence_encrypt(data["plain_text"], key)})
+
+
+@app.post("/api/railfence/decrypt")
+def railfence_decrypt():
+    data = request.json
+    key = int(data["key"])
+    return jsonify({"decrypted_text": railfence_cipher.rail_fence_decrypt(data["cipher_text"], key)})
 
 
 # ---------- Khóa sai -> JSON 400 thay vì lỗi 500 ----------

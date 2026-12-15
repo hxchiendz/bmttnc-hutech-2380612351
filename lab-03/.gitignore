@@ -1,0 +1,3 @@
+# Không đưa khóa riêng tư lên Git
+cipher/*/keys/
+__pycache__/

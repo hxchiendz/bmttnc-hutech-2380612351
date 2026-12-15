@@ -3,6 +3,7 @@
 from flask import Flask, jsonify, request
 
 from cipher.caesar import CaesarCipher
+from cipher.vigenere import VigenereCipher
 
 app = Flask(__name__)
 
@@ -22,6 +23,24 @@ def caesar_decrypt():
     data = request.json
     key = int(data["key"])
     return jsonify({"decrypted_message": caesar_cipher.decrypt_text(data["cipher_text"], key)})
+
+
+# ---------- VIGENERE ----------
+vigenere_cipher = VigenereCipher()
+
+
+@app.post("/api/vigenere/encrypt")
+def vigenere_encrypt():
+    data = request.json
+    key = data["key"]
+    return jsonify({"encrypted_text": vigenere_cipher.vigenere_encrypt(data["plain_text"], key)})
+
+
+@app.post("/api/vigenere/decrypt")
+def vigenere_decrypt():
+    data = request.json
+    key = data["key"]
+    return jsonify({"decrypted_text": vigenere_cipher.vigenere_decrypt(data["cipher_text"], key)})
 
 
 # ---------- Khóa sai -> JSON 400 thay vì lỗi 500 ----------

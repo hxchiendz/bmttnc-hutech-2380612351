@@ -5,6 +5,7 @@ from flask import Flask, jsonify, request
 from cipher.caesar import CaesarCipher
 from cipher.playfair import PlayFairCipher
 from cipher.railfence import RailFenceCipher
+from cipher.transposition import TranspositionCipher
 from cipher.vigenere import VigenereCipher
 
 app = Flask(__name__)
@@ -84,6 +85,24 @@ def playfair_decrypt():
     data = request.json
     matrix = playfair_cipher.create_playfair_matrix(data["key"])
     return jsonify({"decrypted_text": playfair_cipher.playfair_decrypt(data["cipher_text"], matrix)})
+
+
+# ---------- TRANSPOSITION ----------
+transposition_cipher = TranspositionCipher()
+
+
+@app.post("/api/transposition/encrypt")
+def transposition_encrypt():
+    data = request.json
+    key = int(data["key"])
+    return jsonify({"encrypted_text": transposition_cipher.encrypt(data["plain_text"], key)})
+
+
+@app.post("/api/transposition/decrypt")
+def transposition_decrypt():
+    data = request.json
+    key = int(data["key"])
+    return jsonify({"decrypted_text": transposition_cipher.decrypt(data["cipher_text"], key)})
 
 
 # ---------- Khóa sai -> JSON 400 thay vì lỗi 500 ----------

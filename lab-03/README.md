@@ -4,23 +4,28 @@
 
 ## 1. Đã làm gì
 
-| Bài | File chạy | Chức năng |
-|---|---|---|
-| 01 | `caesar_cipher.py` | Mã hóa, giải mã Caesar |
-| 02 | `rsa_cipher.py` | RSA: tạo khóa, mã hóa, giải mã, ký, xác thực |
-| 03 | `ecc_cipher.py` | ECC: tạo khóa, ký, xác thực |
-| Mở rộng 01 | `classic_cipher.py` | Vigenère, Rail Fence, Playfair, Transposition |
-| Mở rộng 02 | `signature.py` | Ký, xác thực bằng RSA và ECC trên cùng màn hình |
+| Bài | File chạy | Chức năng | API cần bật |
+|---|---|---|---|
+| 01 | `caesar_cipher.py` | Mã hóa, giải mã Caesar | lab-02 |
+| 02 | `rsa_cipher.py` | RSA: tạo khóa, mã hóa, giải mã, ký, xác thực | lab-03 |
+| 03 | `ecc_cipher.py` | ECC: tạo khóa, ký, xác thực | lab-03 |
+| Mở rộng 01 | `classic_cipher.py` | Vigenère, Rail Fence, Playfair, Transposition | lab-02 |
+| Mở rộng 02 | `signature.py` | Ký, xác thực bằng RSA và ECC trên cùng màn hình | lab-03 |
 
 ## 2. Cách chạy
 
 ```powershell
 cd lab-03
 pip install -r .\requirements.txt
-python .\api.py              # Terminal 1: server, để chạy suốt
-python .\caesar_cipher.py    # Terminal 2: đổi tên file để mở giao diện khác
 python .\test_lab03.py       # Kiểm thử, không cần bật server
 ```
+
+| | Terminal 1 (để chạy suốt) | Terminal 2 (trong `lab-03`) |
+|---|---|---|
+| Caesar, mật mã cổ điển | `cd lab-02`, `python .\api.py` | `python .\caesar_cipher.py` hoặc `classic_cipher.py` |
+| RSA, ECC, chữ ký | `cd lab-03`, `python .\api.py` | `python .\rsa_cipher.py`, `ecc_cipher.py` hoặc `signature.py` |
+
+Hai API cùng dùng cổng 5000 như tài liệu, nên **chỉ bật một cái mỗi lúc**: nhấn Ctrl + C để tắt cái cũ trước.
 
 Với RSA và ECC, bấm **Generate Keys** trước.
 
@@ -30,15 +35,15 @@ Với RSA và ECC, bấm **Generate Keys** trước.
 lab-03/
 ├── *_cipher.py, signature.py   Giao diện: bắt sự kiện nút bấm
 ├── client.py                   Dùng chung: gửi request, hiện thông báo
-├── api.py                      Server Flask: nhận request, trả JSON
-├── cipher/                     Thuật toán: classic, rsa, ecc
+├── api.py                      API của RSA và ECC
+├── cipher/                     Thuật toán: rsa, ecc
 ├── ui/                         .ui (Qt Designer) và .py (pyuic5 sinh ra)
 └── test_lab03.py               Kiểm thử
 ```
 
 ```
-Bấm nút → giao diện → client.py ──HTTP/JSON──> api.py → cipher/
-Hiện kết quả  <──────────────────JSON──────────────────────┘
+Bấm nút → giao diện → client.py ──HTTP/JSON──> api.py (lab-02 hoặc lab-03) → cipher/
+Hiện kết quả  <──────────────────JSON──────────────────────────────────────────┘
 ```
 
 Sửa giao diện: sửa file `.ui`, rồi chạy `pyuic5 -x ./ui/rsa.ui -o ./ui/rsa.py`. Không sửa tay file `.py` trong `ui/`.
@@ -83,13 +88,12 @@ Ba loại đầu là *thay thế*, hai loại sau là *hoán vị*.
 - **Vì sao ký phải băm trước?** Để dữ liệu dài bao nhiêu cũng ký được, và sửa 1 ký tự là mã băm khác hẳn. Bài này dùng SHA-256.
 - **Sửa thông điệp hoặc chữ ký thì sao?** Hiện `Verified Fail`.
 - **Vì sao ECC không có nút Encrypt?** Bài chỉ dùng ECDSA, là thuật toán ký. Muốn mã hóa bằng ECC thì dùng ECIES.
-- **Vì sao giải mã Playfair dư chữ X?** X được chèn vào giữa hai chữ giống nhau hoặc cuối chuỗi lẻ. J bị gộp vào I.
+- **Vì sao mở Caesar phải chạy lab-02?** Giao diện chỉ là client, thuật toán Caesar nằm ở API của lab-02.
 - **Vì sao Caesar không an toàn?** Chỉ có 25 khóa, thử hết là ra.
 
 ## 6. Lưu ý: khác với tài liệu
 
 - Tài liệu in nhầm code giao diện vào `cipher/rsa/rsa_cipher.py`, nên class `RSACipher` là tự viết theo cách `api.py` gọi.
-- API Caesar nằm luôn trong `lab-03/api.py`, không cần chạy lab-02.
 - Hàm verify trong tài liệu lấy nhầm khóa riêng tư (`public_key, _ = load_keys()`), ở đây đã sửa thành `_, public_key`.
 - `e.message` không tồn tại trong Python 3, nên lỗi được hiện bằng hộp thoại.
 - Bỏ thư mục `platforms`: PyQt5 cài bằng pip tự tìm được plugin. Nếu báo lỗi `no Qt platform plugin` thì làm theo bước copy trong tài liệu.

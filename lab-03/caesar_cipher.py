@@ -1,4 +1,5 @@
 # Hà Xuân Chiến - 2380612351
+# Dùng API của lab-02: chạy lab-02/api.py trước
 from PyQt5.QtWidgets import QMainWindow
 
 from client import call_api, run, show_info

@@ -16,8 +16,9 @@ def call_api(window, path, payload=None):
         else:
             response = requests.post(f"{BASE_URL}/{path}", json=payload, timeout=30)
         data = response.json()
-    except requests.exceptions.RequestException:
-        QMessageBox.critical(window, "Lỗi", "Không gọi được API. Hãy chạy: python api.py")
+    except requests.exceptions.RequestException:  # server chưa bật, hoặc đang bật nhầm lab
+        lab = "lab-03" if path.startswith(("rsa/", "ecc/")) else "lab-02"
+        QMessageBox.critical(window, "Lỗi", f"Không gọi được API. Hãy chạy api.py của {lab}.")
         return None
     if response.status_code != 200:
         QMessageBox.warning(window, "Lỗi", data["error"])

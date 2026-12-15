@@ -14,34 +14,6 @@ def post(path, **data):
     return client.post(f"/api/{path}", json=data)
 
 
-class ClassicTest(unittest.TestCase):
-    def test_ket_qua_chuan(self):
-        cases = [
-            ("caesar", "HUTECH", "3", "KXWHFK"),
-            ("vigenere", "ATTACKATDAWN", "LEMON", "LXFOPVEFRNHR"),
-            ("railfence", "WEAREDISCOVEREDFLEEATONCE", "3", "WECRLTEERDSOEEFEAOCAIVDEN"),
-            ("playfair", "HIDETHEGOLDINTHETREESTUMP", "PLAYFAIREXAMPLE", "BMODZBXDNABEKUDMUIXMMOUVIF"),
-            ("transposition", "HELLOWORLD", "4", "HOLEWDLOLR"),
-        ]
-        for name, plain, key, cipher in cases:
-            with self.subTest(name):
-                self.assertEqual(post(f"{name}/encrypt", plain_text=plain, key=key).json["encrypted_message"], cipher)
-                if name != "playfair":  # playfair chèn thêm X nên không trả lại nguyên văn
-                    self.assertEqual(post(f"{name}/decrypt", cipher_text=cipher, key=key).json["decrypted_message"], plain)
-        decrypted = post("playfair/decrypt", cipher_text=cases[3][3], key=cases[3][2]).json["decrypted_message"]
-        self.assertEqual(decrypted, "HIDETHEGOLDINTHETREXESTUMP")
-
-    def test_giu_nguyen_ky_tu_khac(self):
-        for name, key in [("caesar", "29"), ("vigenere", "Khoa"), ("railfence", "4"), ("transposition", "5")]:
-            text = "Xin chào, HUTECH 2026!"
-            cipher = post(f"{name}/encrypt", plain_text=text, key=key).json["encrypted_message"]
-            self.assertEqual(post(f"{name}/decrypt", cipher_text=cipher, key=key).json["decrypted_message"], text)
-
-    def test_khoa_sai(self):
-        for name, key in [("caesar", "abc"), ("vigenere", "123"), ("railfence", "1"), ("playfair", ""), ("transposition", "0")]:
-            self.assertEqual(post(f"{name}/encrypt", plain_text="HUTECH", key=key).status_code, 400)
-
-
 class PublicKeyTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

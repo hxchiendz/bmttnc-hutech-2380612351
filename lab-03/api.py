@@ -1,9 +1,8 @@
 # Hà Xuân Chiến - 2380612351
-# Server: nhận HTTP request từ giao diện, gọi thuật toán trong cipher/, trả JSON.
+# API của RSA và ECC. Các mật mã cổ điển dùng API của lab-02.
 from flask import Flask, jsonify, request
 from rsa import DecryptionError
 
-from cipher.classic import CIPHERS
 from cipher.ecc import ECCCipher
 from cipher.rsa import RSACipher
 
@@ -11,19 +10,6 @@ app = Flask(__name__)
 rsa_cipher = RSACipher()
 ecc_cipher = ECCCipher()
 SIGNERS = {"rsa": rsa_cipher, "ecc": ecc_cipher}
-
-
-# ---------- Mật mã cổ điển: caesar, vigenere, railfence, playfair, transposition ----------
-@app.post("/api/<any(caesar, vigenere, railfence, playfair, transposition):name>/encrypt")
-def classic_encrypt(name):
-    data = request.json
-    return jsonify({"encrypted_message": CIPHERS[name](data["plain_text"], data["key"])})
-
-
-@app.post("/api/<any(caesar, vigenere, railfence, playfair, transposition):name>/decrypt")
-def classic_decrypt(name):
-    data = request.json
-    return jsonify({"decrypted_message": CIPHERS[name](data["cipher_text"], data["key"], decrypt=True)})
 
 
 # ---------- RSA: mã hóa / giải mã ----------

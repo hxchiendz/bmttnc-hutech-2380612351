@@ -1,5 +1,6 @@
 # Hà Xuân Chiến - 2380612351
 # Bài mở rộng câu 01: Vigenère, Rail Fence, Playfair, Transposition
+# Dùng API của lab-02: chạy lab-02/api.py trước
 from PyQt5.QtWidgets import QMainWindow
 
 from client import call_api, run, show_info
@@ -34,13 +35,13 @@ class MyApp(QMainWindow):
     def encrypt(self):
         payload = {"plain_text": self.ui.txt_plain_text.toPlainText(), "key": self.ui.txt_key.text()}
         if data := call_api(self, f"{self.api_name()}/encrypt", payload):
-            self.ui.txt_cipher_text.setPlainText(data["encrypted_message"])
+            self.ui.txt_cipher_text.setPlainText(data["encrypted_text"])
             show_info(self, "Encrypted Successfully")
 
     def decrypt(self):
         payload = {"cipher_text": self.ui.txt_cipher_text.toPlainText(), "key": self.ui.txt_key.text()}
         if data := call_api(self, f"{self.api_name()}/decrypt", payload):
-            self.ui.txt_plain_text.setPlainText(data["decrypted_message"])
+            self.ui.txt_plain_text.setPlainText(data["decrypted_text"])
             show_info(self, "Decrypted Successfully")
 
 

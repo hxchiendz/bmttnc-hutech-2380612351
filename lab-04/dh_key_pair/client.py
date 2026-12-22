@@ -1,0 +1,28 @@
+# Hà Xuân Chiến - 2380612351
+# Client: đọc khóa công khai của server, tạo cặp khóa của mình, tính khóa bí mật chung
+from cryptography.hazmat.primitives import serialization
+
+
+def generate_client_key_pair(parameters):
+    private_key = parameters.generate_private_key()  # số bí mật b
+    public_key = private_key.public_key()           # B = g^b mod p
+    return private_key, public_key
+
+
+def derive_shared_secret(private_key, server_public_key):
+    return private_key.exchange(server_public_key)  # K = A^b mod p
+
+
+def main():
+    with open("server_public_key.pem", "rb") as f:
+        server_public_key = serialization.load_pem_public_key(f.read())
+
+    parameters = server_public_key.parameters()  # dùng chung p, g với server
+    private_key, public_key = generate_client_key_pair(parameters)
+
+    shared_secret = derive_shared_secret(private_key, server_public_key)
+    print("Shared Secret:", shared_secret.hex())
+
+
+if __name__ == "__main__":
+    main()

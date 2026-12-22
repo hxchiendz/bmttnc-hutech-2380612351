@@ -8,7 +8,10 @@ from Crypto.Util.Padding import pad, unpad
 
 # Kết nối tới server
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client_socket.connect(("localhost", 12345))
+try:
+    client_socket.connect(("localhost", 12345))
+except ConnectionRefusedError:
+    raise SystemExit("Chưa bật server. Hãy chạy server.py trước rồi mới chạy client.py")
 
 # Cặp khóa RSA của client
 client_key = RSA.generate(2048)
@@ -47,9 +50,13 @@ def receive_messages():
 # Luồng nhận tin chạy song song với luồng gửi tin
 threading.Thread(target=receive_messages, daemon=True).start()
 
+print("Đã kết nối server. Gõ tin nhắn rồi Enter.")
 while True:
     message = input("Enter message ('exit' to quit): ")
-    client_socket.send(encrypt_message(aes_key, message))
+    try:
+        client_socket.send(encrypt_message(aes_key, message))
+    except ConnectionError:
+        raise SystemExit("Server đã tắt. Hãy bật lại server.py")
     if message == "exit":
         break
 

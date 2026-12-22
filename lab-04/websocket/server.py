@@ -38,6 +38,7 @@ def main():
         websocket_ping_timeout=10,
     )
     app.listen(8888)
+    print("Server đang chạy tại ws://localhost:8888/websocket/")
 
     io_loop = tornado.ioloop.IOLoop.current()
     word_selector = RandomWordSelector(["apple", "banana", "orange", "grape", "melon"])

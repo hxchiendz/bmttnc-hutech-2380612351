@@ -16,6 +16,7 @@ server_socket.listen(5)
 
 # Cặp khóa RSA của server
 server_key = RSA.generate(2048)
+print("Server đang chạy tại localhost:12345, chờ client kết nối...")
 
 # Danh sách client đang kết nối: (socket, khóa AES riêng của client đó)
 clients = []
